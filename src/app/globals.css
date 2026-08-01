@@ -1,0 +1,149 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+/*
+  PaperVision AI — premium dark-first design system.
+  Color tokens are stored as HSL channels so Tailwind's `/<alpha>` syntax composes opacity.
+*/
+
+:root {
+  --background: 0 0% 100%;
+  --foreground: 222 22% 11%;
+  --card: 0 0% 100%;
+  --card-foreground: 222 22% 11%;
+  --muted: 220 14% 96%;
+  --muted-foreground: 220 9% 46%;
+  --border: 220 13% 91%;
+  --input: 220 13% 91%;
+  --ring: 256 90% 66%;
+  --primary: 256 90% 66%;
+  --primary-foreground: 0 0% 100%;
+  --accent: 199 89% 60%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 72% 51%;
+  --success: 152 60% 45%;
+  --radius: 0.75rem;
+}
+
+/* Dark-first: the app ships dark. The light tokens above are only a graceful fallback. */
+:root,
+.dark {
+  --background: 230 24% 6%;
+  --foreground: 220 22% 92%;
+  --card: 230 22% 9%;
+  --card-foreground: 220 22% 92%;
+  --muted: 230 18% 14%;
+  --muted-foreground: 220 12% 60%;
+  --border: 230 16% 18%;
+  --input: 230 16% 18%;
+  --ring: 256 90% 70%;
+  --primary: 256 90% 70%;
+  --primary-foreground: 230 30% 6%;
+  --accent: 199 89% 62%;
+  --accent-foreground: 230 30% 6%;
+  --destructive: 0 72% 58%;
+  --success: 152 58% 50%;
+}
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-success: hsl(var(--success));
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 0.25rem);
+  --radius-sm: calc(var(--radius) - 0.4rem);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Ambient gradient backdrop used across marketing + workspace surfaces. */
+.pv-aurora {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60rem 40rem at 15% -10%, hsl(256 90% 60% / 0.18), transparent 60%),
+    radial-gradient(50rem 35rem at 90% 0%, hsl(199 89% 55% / 0.14), transparent 55%),
+    radial-gradient(40rem 40rem at 50% 120%, hsl(280 80% 55% / 0.10), transparent 60%);
+}
+
+.pv-grid {
+  background-image:
+    linear-gradient(hsl(var(--border) / 0.4) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(var(--border) / 0.4) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 75%);
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 75%);
+}
+
+.pv-glass {
+  background: hsl(var(--card) / 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.pv-text-gradient {
+  background: linear-gradient(120deg, hsl(220 22% 96%), hsl(256 90% 80%) 55%, hsl(199 89% 70%));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Thin, unobtrusive scrollbars to match the premium aesthetic. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--border)) transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 9999px;
+}
+
+.katex-display {
+  margin: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+
+@keyframes pv-pulse-soft {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+.pv-pulse {
+  animation: pv-pulse-soft 1.6s ease-in-out infinite;
+}
